@@ -16,28 +16,30 @@ class MoviesController < ApplicationController
       # @movies = @movies.where("title ILIKE ?", "%#{params[:query]}%")
 
       # [Method 3] Title OR Synopsis
-      sql_subquery = "title ILIKE :query OR synopsis ILIKE :query"
-      @movies = @movies.where(sql_subquery, query: "%#{params[:query]}%")
+      # sql_subquery = "title ILIKE :query OR synopsis ILIKE :query"
+      # @movies = @movies.where(sql_subquery, query: "%#{params[:query]}%")
 
       # [Method 4] Searching through Association
-      sql_subquery = <<~SQL
-        movies.title ILIKE :query
-        OR movies.synopsis ILIKE :query
-        OR directors.first_name ILIKE :query
-        OR directors.last_name ILIKE :query
-      SQL
-      @movies = @movies.joins(:director).where(
-        sql_subquery,
-        query: "%#{params[:query]}%"
-      )
+      # sql_subquery = <<~SQL
+      #   movies.title ILIKE :query
+      #   OR movies.synopsis ILIKE :query
+      #   OR directors.first_name ILIKE :query
+      #   OR directors.last_name ILIKE :query
+      # SQL
+      # @movies = @movies.joins(:director).where(
+      #   sql_subquery,
+      #   query: "%#{params[:query]}%"
+      # )
 
-      # the methods above match the ENTIRE string
-      # but what if we want to search for multiple terms at once?
+      # the methods above match the ENTIRE string, in order
+      # what if we want partial keyword matching, like
       #    e.g. "superman batm"
-      # we need partial keyword matching
 
-      # [Method 5] pg_search
-      # TODO!
+      # [Method 5a]
+      # @movies = Movie.search_by_title_and_synopsis(params[:query])
+
+      # [Method 5b]
+      @movies = Movie.global_search(params[:query])
     end
   end
 end
