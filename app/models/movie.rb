@@ -20,4 +20,7 @@ class Movie < ApplicationRecord
       tsearch: { prefix: true }
     }
 
+  # [Method 6] multisearch
+  include PgSearch::Model
+  multisearchable against: [:title, :synopsis]
 end

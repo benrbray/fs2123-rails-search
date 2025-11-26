@@ -2,6 +2,9 @@
   <!-- Input -->
   <div class="row justify-content-center">
     <div class="col-sm-8 my-3">
+      <div style="margin: 1em 0">
+        <b>Movie Search Example</b> <a href="http://127.0.0.1:3000/multisearch_example">Go to Multisearch Example</a>
+      </div>
       <%# form will generate a GET request like
           /movies?query=flflflflflf
        %>
@@ -24,7 +27,7 @@
           <% @movies.each do |movie| %>
             <h4><%= movie.title %></h4>
             <p style="color: gray">
-              <%= "#{movie.director.first_name} #{movie.director.last_name}" %>
+              Directed by <%= "#{movie.director.first_name} #{movie.director.last_name}" %>
             </p>
             <p><%= movie.synopsis %></p>
           <% end %>
